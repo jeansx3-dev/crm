@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SX3 Agro CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#0f6b47;--green2:#064b32;--green3:#eaf7f0;--gold:#c88b1b;--red:#d94b4b;--bg:#f3f7f4;--card:#fff;--text:#17231b;--muted:#68786d;--border:#dfe8e2;--shadow:0 16px 40px rgba(10,40,25,.08);--font:'Sora',sans-serif;--body:'DM Sans',sans-serif}
+body{font-family:var(--body);background:linear-gradient(180deg,#eaf5ee,#f7f8fb);color:var(--text);min-height:100vh}button,input,select,textarea{font-family:var(--body);font-size:14px}button{cursor:pointer}.hidden{display:none!important}.wrap{max-width:1120px;margin:0 auto;padding:18px}.login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px}.login-card{width:100%;max-width:460px;background:#fff;border:1px solid var(--border);border-radius:28px;padding:28px;box-shadow:var(--shadow)}.logo{width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,#18a66b,#064b32);display:grid;place-items:center;color:#fff;font-weight:800;font-family:var(--font);font-size:20px;margin-bottom:16px}.appbar{background:linear-gradient(135deg,#064b32,#0f6b47);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 10px 30px rgba(6,75,50,.18)}.appbar-in{max-width:1120px;margin:0 auto;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px}.brand-logo{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-weight:800}.brand-title{font-family:var(--font);font-weight:800;font-size:18px}.brand-sub{font-size:12px;opacity:.8}.tabs{display:flex;gap:8px;overflow:auto;padding:14px 18px;max-width:1120px;margin:0 auto}.tab{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.1);color:#fff;padding:9px 14px;border-radius:999px;font-weight:700;white-space:nowrap}.tab.active{background:#fff;color:var(--green2)}.grid{display:grid;gap:14px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}.card h2,.card h3{font-family:var(--font);letter-spacing:-.4px}.hero{background:linear-gradient(135deg,#064b32,#0f6b47);color:#fff;border-radius:28px;padding:24px;box-shadow:0 20px 40px rgba(6,75,50,.18);margin-bottom:14px}.hero h1{font-family:var(--font);font-size:30px;line-height:1.05;letter-spacing:-1px;margin-bottom:8px}.hero p{opacity:.84;max-width:720px;line-height:1.45}.metric{background:#fff;border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:var(--shadow)}.metric strong{display:block;font-family:var(--font);font-size:26px;color:var(--green2);line-height:1}.metric span{display:block;margin-top:6px;font-size:12px;text-transform:uppercase;font-weight:800;color:var(--muted);letter-spacing:.2px}.label{display:block;margin:12px 0 5px;font-size:12px;font-weight:800;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff;color:var(--text);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(15,107,71,.1)}.btn{border:0;border-radius:14px;padding:11px 14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.btn-primary{background:linear-gradient(135deg,#18a66b,#064b32);color:#fff}.btn-ghost{background:#f3f7f4;color:var(--green2);border:1px solid var(--border)}.btn-danger{background:#fff0f0;color:var(--red);border:1px solid #ffd8d8}.btn-small{padding:7px 10px;font-size:12px;border-radius:11px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.list{display:grid;gap:10px}.item{border:1px solid var(--border);border-radius:18px;padding:14px;background:#fff}.muted{color:var(--muted);font-size:13px}.pill{display:inline-flex;padding:5px 10px;border-radius:999px;background:var(--green3);color:var(--green2);font-size:11px;font-weight:800}.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.photo-box{border:1px dashed var(--border);border-radius:18px;min-height:180px;background:#f7faf8;display:grid;place-items:center;text-align:center;color:var(--muted);overflow:hidden;padding:8px}.photo-box img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;background:#fff}.report{background:#fff;border-radius:28px;border:1px solid var(--border);padding:20px 22px;box-shadow:var(--shadow)}.report-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:2px solid var(--green3);padding-bottom:12px;margin-bottom:14px}.report-title{font-family:var(--font);font-size:24px;font-weight:800;color:var(--green2);line-height:1}.report-sub{margin-top:6px;color:var(--muted);font-size:12px}.report-brand{padding:10px 14px;border-radius:16px;background:linear-gradient(135deg,#eaf7f0,#f7faf8);border:1px solid var(--border);text-align:right}.report-brand strong{display:block;color:var(--green2);font-family:var(--font);font-size:15px}.report-section-title{font-family:var(--font);font-size:14px;letter-spacing:-.2px;margin:0 0 8px;color:var(--green2)}.report-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.report-table{display:grid;grid-template-columns:1fr 1fr;gap:8px}.report-cell{background:#f7faf8;border:1px solid var(--border);border-radius:14px;padding:10px 11px;min-height:60px}.report-cell small{display:block;color:var(--muted);font-weight:800;text-transform:uppercase;font-size:10px;letter-spacing:.2px}.report-cell strong{display:block;margin-top:4px;font-size:13px;line-height:1.3}.report-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.visual-page-break{margin-top:12px}.report-after-page{margin-top:12px}.report-photo-card{border:1px solid var(--border);border-radius:18px;padding:10px;background:#fbfcfb}.report-photo-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.report-photo-box{border:1px dashed var(--border);border-radius:16px;min-height:260px;background:#f7faf8;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:12px;padding:8px}.report-photo-box img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;background:#fff}.report-img-after{max-width:100%!important;max-height:none!important;width:auto!important;height:auto!important;object-fit:contain!important}.report-note{margin-top:12px;background:#f7faf8;border:1px solid var(--border);border-radius:16px;padding:12px}.report-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}.config-warning{background:#fff8e6;border:1px solid #f0d28a;color:#7b5300;border-radius:18px;padding:14px;margin-bottom:14px;line-height:1.45}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#064b32;color:#fff;border-radius:999px;padding:12px 18px;font-weight:800;opacity:0;transition:.25s;z-index:100}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:1024px){.wrap,.appbar-in,.tabs{max-width:100%;}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.report{padding:18px}.report-photo-box{min-height:240px}}
+@media(max-width:760px){.grid-2,.grid-3,.grid-4,.report-grid-2,.report-photos,.report-table{grid-template-columns:1fr}.appbar-in{align-items:flex-start;flex-direction:column}.tabs{padding:10px 14px}.row{align-items:stretch;flex-direction:column}.row .btn{width:100%}.photo-grid{grid-template-columns:1fr}.wrap{padding:14px}.hero{padding:20px;border-radius:22px}.hero h1{font-size:25px}.card,.metric,.report{border-radius:18px;padding:15px}.login-card{padding:22px;border-radius:22px}.report-head,.report-footer,.report-photo-head{flex-direction:column;align-items:flex-start}.report-brand{text-align:left;width:100%}.report-photo-box{min-height:260px}.photo-box{min-height:220px}}
+@media(max-width:480px){body{font-size:14px}.brand-title{font-size:16px}.brand-sub{font-size:11px}.tab{padding:8px 12px;font-size:13px}.hero h1{font-size:22px}.metric strong{font-size:22px}.btn{width:100%;padding:11px 12px}.item{padding:12px}.report-title{font-size:21px}.report-cell{padding:9px}.report-cell strong{font-size:12px}.report-photo-box{min-height:250px}.photo-box{min-height:210px}}
+
+@media(max-width:760px){.login{min-height:100vh;min-height:100svh;min-height:100dvh;width:100%;padding:0;display:flex;align-items:stretch;justify-content:stretch}.login-card{width:100%;max-width:none;min-height:100vh;min-height:100svh;min-height:100dvh;border-radius:0;border:0;padding:calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;overflow-y:auto}.login .grid-2{grid-template-columns:1fr 1fr}}
+
+/* Ajuste responsivo pós-login para iPhone e telas estreitas */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+img,video,canvas,svg{max-width:100%}
+.appbar,.wrap,.card,.hero,.metric,.item,.report{max-width:100%}
+.brand,.brand > div,.item > div,.row > div{min-width:0}
+.brand-title,.brand-sub,.muted,.item strong,.report-cell strong{overflow-wrap:anywhere;word-break:normal}
+.tabs{-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+@media(max-width:760px){
+  .appbar{position:sticky;top:0;padding-top:env(safe-area-inset-top)}
+  .appbar-in{padding:12px 14px 8px;gap:10px}
+  .brand-logo{width:38px;height:38px;border-radius:13px;flex:0 0 auto}
+  .tabs{gap:7px;padding:8px 14px 12px}
+  .tab{flex:0 0 auto;min-height:38px}
+  .wrap{padding:12px 12px calc(18px + env(safe-area-inset-bottom))}
+  .hero{margin-bottom:12px}
+  .grid{gap:10px}
+  .list{gap:9px}
+  input,select,textarea{font-size:16px;min-height:44px}
+  .btn{min-height:42px}
+  .item .row{gap:10px}
+  .item .row .row{width:100%}
+  .item .row .row .btn{width:100%}
+  .photo-box{width:100%}
+}
+@media(max-width:390px){
+  .wrap{padding-left:10px;padding-right:10px}
+  .card,.metric,.item,.report{padding:13px;border-radius:16px}
+  .hero{padding:18px;border-radius:20px}
+  .hero h1{font-size:21px}
+  .tabs{padding-left:10px;padding-right:10px}
+  .tab{font-size:12px;padding:8px 11px}
+  .brand-title{font-size:15px}
+  .brand-sub{font-size:10.5px}
+}
+
+@page{size:A4 portrait;margin:10mm}
+@media print{body{background:#fff}.appbar,.tabs,.no-print,.toast{display:none!important}.wrap{max-width:none;padding:0}.card{box-shadow:none}.report{box-shadow:none;border:0;border-radius:0;padding:0}.report-only{display:block!important}.screen:not(.print-screen){display:none!important}.report-title{font-size:21px}.report-sub,.report-footer,.report-cell strong,.report-cell small{font-size:11px}.report-section-title{font-size:13px}.report-cell{padding:8px 9px;min-height:auto}.report-grid-2,.report-photos{gap:8px;margin-bottom:8px}.report-table{gap:6px}.report-photo-card{padding:8px}.visual-page-break{break-before:page;page-break-before:always;margin-top:0}.report-photos{display:block}.report-after-page{break-before:page;page-break-before:always;margin-top:0}.report-after-page .report-photo-box{min-height:0;height:auto;max-height:none}.report-after-page .report-photo-box img{display:block;max-width:100%!important;max-height:245mm!important;width:auto!important;height:auto!important;margin:0 auto;object-fit:contain!important}.report-photo-box{min-height:300px;height:auto;max-height:560px}.report-note{padding:10px;margin-top:8px}.report-footer{margin-top:8px;padding-top:8px}.report-photo-box img,.photo-box img{max-width:100%;max-height:540px;width:auto;height:auto;object-fit:contain}.report-img-after{max-width:100%!important;max-height:none!important;width:auto!important;height:auto!important;object-fit:contain!important}}
+  /* Print overrides: keep before/after photos side by side on same page */
+  @media print{
+    .report-photos{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+      margin-bottom:8px;
+    }
+    .report-after-page{
+      break-before:auto;
+      page-break-before:auto;
+      margin-top:0;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="toast" class="toast"></div>
+<script>
+const SUPABASE_URL = 'https://qujghzahxdruowhdoehc.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_ceLE69Ecr1DlY_jnKIq1UA_yIaFBOVJ';
+let sb = null;
+let session = null;
+let profile = null;
+let clients = [];
+let animals = [];
+let activeTab = 'painel';
+let editingClientId = null;
+let editingAnimalId = null;
+let reportAnimalId = null;
+
+const $ = (id) => document.getElementById(id);
+const money = (v) => (Number(v) || 0).toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+const kg = (v) => v === null || v === undefined || v === '' ? '—' : `${Number(v).toLocaleString('pt-BR')} kg`;
+const fmt = (d) => d ? d.split('-').reverse().join('/') : '—';
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+const isConfigured = () => SUPABASE_URL.startsWith('https://') && SUPABASE_URL.includes('.supabase.co') && !SUPABASE_ANON_KEY.includes('COLE_AQUI');
+function toast(msg){ const t=$('toast'); if(!t) return; t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600); }
+function firstName(){ return (profile?.full_name || session?.user?.email || 'Usuário').split(' ')[0]; }
+function isAdmin(){ return profile?.role === 'admin'; }
+function gain(a){ const b=Number(a.weight_before)||0, af=Number(a.weight_after)||0; return af && b ? af-b : null; }
+function clientOf(id){ return clients.find(c=>c.id===id); }
+function animalPhotosStatus(a){ return `${a.photo_before?'Antes ✓':'Antes pendente'} · ${a.photo_after?'Depois ✓':'Depois pendente'}`; }
+
+async function init(){
+  if(!isConfigured()){ renderLogin(); return; }
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const res = await sb.auth.getSession();
+  session = res.data.session;
+  if(!session){ renderLogin(); return; }
+  await loadProfile();
+}
+
+async function loadProfile(){
+  const { data, error } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+  if(error){ renderLogin(`Erro ao carregar perfil: ${error.message}`); return; }
+  profile = data;
+  if(!profile){ renderProfileSetup(); return; }
+  if(profile.active === false){ renderLogin('Seu usuário está inativo. Fale com o administrador.'); return; }
+  await loadData();
+  renderApp();
+}
+
+async function loadData(){
+  const c = await sb.from('clients').select('*').order('created_at', { ascending:false });
+  if(c.error){ toast(c.error.message); clients=[]; } else clients = c.data || [];
+  const a = await sb.from('animals').select('*').order('created_at', { ascending:false });
+  if(a.error){ toast(a.error.message); animals=[]; } else animals = a.data || [];
+}
+
+function configWarning(){
+  if(isConfigured()) return '';
+  return `<div class="config-warning"><strong>Configuração pendente:</strong><br>Abra este HTML e substitua <code>SUPABASE_URL</code> e <code>SUPABASE_ANON_KEY</code> pelos dados do seu projeto Supabase. Sem isso, o app não conecta ao banco online.</div>`;
+}
+
+function renderLogin(message=''){
+  document.body.className='';
+  $('root').innerHTML = `<div class="login"><div class="login-card">${configWarning()}<div class="logo">SX3</div><h1 style="font-family:var(--font);font-size:28px;letter-spacing:-.8px">SX3 Agro CRM</h1><p class="muted" style="margin:8px 0 18px">Cliente + Animal + Evolução + Relatório</p>${message?`<div class="config-warning">${esc(message)}</div>`:''}<div class="grid grid-2"><button class="btn btn-primary" onclick="setLoginMode('login')">Entrar</button><button class="btn btn-ghost" onclick="setLoginMode('signup')">Criar conta</button></div><div id="auth-box" style="margin-top:14px"></div></div></div>`;
+  setLoginMode('login');
+}
+function setLoginMode(mode){
+  const isLogin = mode === 'login';
+  $('auth-box').innerHTML = `<label class="label">E-mail</label><input id="auth-email" type="email" placeholder="seuemail@empresa.com"><label class="label">Senha</label><input id="auth-pass" type="password" placeholder="mínimo 6 caracteres"><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="${isLogin?'login()':'signup()'}">${isLogin?'Entrar':'Criar conta'}</button><p class="muted" style="margin-top:12px">O primeiro usuário que criar perfil vira administrador. Os próximos usuários viram representantes.</p>`;
+}
+async function login(){
+  if(!isConfigured()) return toast('Configure Supabase URL e anon key primeiro.');
+  if(!sb) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const email = $('auth-email').value.trim();
+  const password = $('auth-pass').value;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if(error) return toast(error.message);
+  session = data.session;
+  await loadProfile();
+}
+async function signup(){
+  if(!isConfigured()) return toast('Configure Supabase URL e anon key primeiro.');
+  if(!sb) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const email = $('auth-email').value.trim();
+  const password = $('auth-pass').value;
+  const { data, error } = await sb.auth.signUp({ email, password });
+  if(error) return toast(error.message);
+  if(!data.session){ renderLogin('Conta criada com sucesso. Agora faça login com seu e-mail e senha.'); return; }
+  session = data.session;
+  renderProfileSetup();
+}
+function renderProfileSetup(){
+  $('root').innerHTML = `<div class="login"><div class="login-card"><div class="logo">SX3</div><h1 style="font-family:var(--font);font-size:26px">Criar perfil</h1><p class="muted" style="margin:8px 0 18px">Complete seu nome para liberar o app. O primeiro perfil será administrador.</p><label class="label">Nome completo</label><input id="profile-name" type="text" placeholder="Seu nome"><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="createProfile()">Criar perfil</button><button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="logout()">Sair</button></div></div>`;
+}
+async function createProfile(){
+  const name = $('profile-name').value.trim();
+  if(!name) return toast('Informe seu nome.');
+  const { data, error } = await sb.rpc('create_my_profile', { p_full_name: name });
+  if(error) return toast(error.message);
+  profile = data;
+  await loadData();
+  renderApp();
+}
+async function logout(){ if(sb) await sb.auth.signOut(); session=null; profile=null; clients=[]; animals=[]; renderLogin(); }
+
+function shell(content){
+  const tabs = ['painel','clientes','animais','relatorio'].concat(isAdmin()?['admin']:[]);
+  const labels = {painel:'Painel',clientes:'Clientes',animais:'Animais',relatorio:'Relatório',admin:'Admin'};
+  return `<div class="appbar"><div class="appbar-in"><div class="brand"><div class="brand-logo">SX3</div><div><div class="brand-title">SX3 Agro CRM</div><div class="brand-sub">Olá, ${esc(firstName())} · ${isAdmin()?'Administrador':'Representante'}</div></div></div><button class="btn btn-ghost btn-small" onclick="logout()">Sair</button></div><div class="tabs">${tabs.map(t=>`<button class="tab ${activeTab===t?'active':''}" onclick="go('${t}')">${labels[t]}</button>`).join('')}</div></div><main class="wrap">${content}</main>`;
+}
+function renderApp(){
+  if(activeTab==='painel') return renderDashboard();
+  if(activeTab==='clientes') return renderClients();
+  if(activeTab==='animais') return renderAnimals();
+  if(activeTab==='relatorio') return renderReport();
+  if(activeTab==='admin') return renderAdmin();
+}
+function go(tab){ activeTab=tab; editingClientId=null; editingAnimalId=null; renderApp(); }
+
+function renderDashboard(){
+  const totalValue = clients.reduce((s,c)=>s+(Number(c.total_value)||0),0);
+  const totalBags = clients.reduce((s,c)=>s+(Number(c.bags)||0),0);
+  const noAfter = animals.filter(a=>!a.photo_after).length;
+  $('root').innerHTML = shell(`<div class="hero"><h1>Cliente + Animal + Evolução</h1><p>Cadastre clientes, vincule animais, registre foto antes/depois, peso antes/depois, tipo de ração e gere relatório para o produtor.</p></div><div class="grid grid-4"><div class="metric"><strong>${clients.length}</strong><span>Clientes</span></div><div class="metric"><strong>${animals.length}</strong><span>Animais</span></div><div class="metric"><strong>${totalBags}</strong><span>Sacos</span></div><div class="metric"><strong>${money(totalValue)}</strong><span>Valor total</span></div></div><div class="card"><div class="row"><div><h2>Ações rápidas</h2><p class="muted">Comece cadastrando um cliente e depois o animal completo.</p></div><div class="row"><button class="btn btn-primary" onclick="go('clientes');setTimeout(()=>newClient(),0)">+ Cliente</button><button class="btn btn-primary" onclick="go('animais');setTimeout(()=>newAnimal(),0)">+ Animal completo</button></div></div></div><div class="grid grid-2"><div class="card"><h3>Últimos animais</h3><div class="list" style="margin-top:12px">${animals.slice(0,5).map(animalItem).join('')||empty('Nenhum animal cadastrado.')}</div></div><div class="card"><h3>Alertas</h3><div class="list" style="margin-top:12px"><div class="item"><strong>${noAfter}</strong><div class="muted">animal(is) sem foto depois.</div></div><div class="item"><strong>${clients.filter(c=>!c.feed_type).length}</strong><div class="muted">cliente(s) sem ração informada.</div></div></div></div></div>`);
+}
+function empty(txt){ return `<div class="item muted">${esc(txt)}</div>`; }
+
+function renderClients(){
+  $('root').innerHTML = shell(`<div class="row" style="margin-bottom:14px"><div><h1 style="font-family:var(--font)">Clientes</h1><p class="muted">Cadastro do produtor/fazenda para vincular animais.</p></div><button class="btn btn-primary" onclick="newClient()">+ Novo cliente</button></div><div id="client-form"></div><div class="card"><h3>Lista de clientes</h3><div class="list" style="margin-top:12px">${clients.map(clientItem).join('')||empty('Nenhum cliente cadastrado.')}</div></div>`);
+  if(editingClientId==='new') showClientForm();
+}
+function clientItem(c){
+  const count = animals.filter(a=>a.client_id===c.id).length;
+  return `<div class="item"><div class="row"><div><strong>${esc(c.name)}</strong><div class="muted">${esc(c.city||'Cidade não informada')} · ${esc(c.feed_type||'Ração não informada')}</div><div class="muted">${count} animal(is) · ${Number(c.bags)||0} sacos · ${money(c.total_value)}</div></div><div class="row"><button class="btn btn-ghost btn-small" onclick="editClient('${c.id}')">Editar</button><button class="btn btn-primary btn-small" onclick="go('animais');setTimeout(()=>newAnimal('${c.id}'),0)">+ Animal</button><button class="btn btn-danger btn-small" onclick="deleteClient('${c.id}')">Excluir</button></div></div></div>`;
+}
+function newClient(){ editingClientId='new'; showClientForm(); }
+function editClient(id){ editingClientId=id; showClientForm(); }
+function showClientForm(){
+  const c = editingClientId==='new' ? {} : clients.find(x=>x.id===editingClientId) || {};
+  $('client-form').innerHTML = `<div class="card"><h3>${editingClientId==='new'?'Novo cliente':'Editar cliente'}</h3><div class="grid grid-2"><div><label class="label">Nome / Fazenda *</label><input id="c-name" value="${esc(c.name||'')}"></div><div><label class="label">CNPJ/CPF</label><input id="c-doc" value="${esc(c.cpf_cnpj||'')}"></div><div><label class="label">Cidade</label><input id="c-city" value="${esc(c.city||'')}"></div><div><label class="label">Status</label><select id="c-status"><option>Novo</option><option>Em acompanhamento</option><option>Cliente ativo</option><option>Inativo</option></select></div><div><label class="label">Tipo de ração principal</label><input id="c-feed" value="${esc(c.feed_type||'')}"></div><div><label class="label">Quantidade em sacos</label><input id="c-bags" type="number" value="${esc(c.bags||0)}"></div><div><label class="label">Valor total R$</label><input id="c-value" type="number" step="0.01" value="${esc(c.total_value||0)}"></div></div><label class="label">Observações</label><textarea id="c-notes" rows="2">${esc(c.notes||'')}</textarea><div class="row" style="margin-top:14px"><button class="btn btn-primary" onclick="saveClient()">Salvar cliente</button><button class="btn btn-ghost" onclick="editingClientId=null;renderClients()">Cancelar</button></div></div>`;
+  if(c.status) $('c-status').value = c.status;
+}
+async function saveClient(){
+  const payload = { owner_id: isAdmin() && editingClientId!=='new' ? (clients.find(c=>c.id===editingClientId)?.owner_id || session.user.id) : session.user.id, name:$('c-name').value.trim(), cpf_cnpj:$('c-doc').value.trim(), city:$('c-city').value.trim(), status:$('c-status').value, feed_type:$('c-feed').value.trim(), bags:Number($('c-bags').value)||0, total_value:Number($('c-value').value)||0, notes:$('c-notes').value.trim() };
+  if(!payload.name) return toast('Informe o nome do cliente.');
+  const req = editingClientId==='new' ? sb.from('clients').insert(payload) : sb.from('clients').update(payload).eq('id', editingClientId);
+  const { error } = await req;
+  if(error) return toast(error.message);
+  editingClientId=null; await loadData(); renderClients(); toast('Cliente salvo.');
+}
+async function deleteClient(id){
+  if(!confirm('Excluir cliente e animais vinculados?')) return;
+  const { error } = await sb.from('clients').delete().eq('id',id);
+  if(error) return toast(error.message);
+  await loadData(); renderClients();
+}
+
+function renderAnimals(){
+  $('root').innerHTML = shell(`<div class="row" style="margin-bottom:14px"><div><h1 style="font-family:var(--font)">Animais</h1><p class="muted">Cadastro completo com peso antes/depois, ração e fotos antes/depois.</p></div><button class="btn btn-primary" onclick="newAnimal()">+ Cadastrar animal completo</button></div><div id="animal-form"></div><div class="card"><h3>Animais cadastrados</h3><div class="list" style="margin-top:12px">${animals.map(animalItem).join('')||empty('Nenhum animal cadastrado.')}</div></div>`);
+  if(editingAnimalId==='new') showAnimalForm();
+}
+function animalItem(a){
+  const c = clientOf(a.client_id);
+  const g = gain(a);
+  return `<div class="item"><div class="row"><div><strong>${esc(a.name)}</strong> <span class="pill">${esc(a.species||'Animal')}</span><div class="muted">Cliente: ${esc(c?.name||'—')} · Ração: ${esc(a.feed_type||c?.feed_type||'—')}</div><div class="muted">Peso antes: ${kg(a.weight_before)} · Peso depois: ${kg(a.weight_after)} · Ganho: ${g===null?'—':kg(g)}</div><div class="muted">${animalPhotosStatus(a)}</div></div><div class="row"><button class="btn btn-ghost btn-small" onclick="editAnimal('${a.id}')">Editar</button><button class="btn btn-primary btn-small" onclick="reportAnimalId='${a.id}';go('relatorio')">Relatório</button><button class="btn btn-danger btn-small" onclick="deleteAnimal('${a.id}')">Excluir</button></div></div></div>`;
+}
+function newAnimal(clientId='') { editingAnimalId='new'; showAnimalForm(clientId); }
+function editAnimal(id){ editingAnimalId=id; showAnimalForm(); }
+function imageInput(id,label,current){ return `<label class="label">${label}</label><input id="${id}" type="file" accept="image/*" onchange="previewImage('${id}')"><div id="${id}-preview" class="photo-box" style="margin-top:8px;min-height:120px">${current?`<img src="${current}">`:'Selecionar foto'}</div>`; }
+function showAnimalForm(forceClientId=''){
+  const a = editingAnimalId==='new' ? {} : animals.find(x=>x.id===editingAnimalId) || {};
+  $('animal-form').innerHTML = `<div class="card"><h3>${editingAnimalId==='new'?'Cadastrar animal completo':'Editar animal'}</h3><div class="grid grid-2"><div><label class="label">Cliente vinculado *</label><select id="a-client">${clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div><div><label class="label">Nome / identificação *</label><input id="a-name" value="${esc(a.name||'')}"></div><div><label class="label">Brinco</label><input id="a-tag" value="${esc(a.tag||'')}"></div><div><label class="label">Espécie</label><select id="a-species"><option>Bovino</option><option>Suíno</option><option>Equino</option><option>Ovino</option><option>Caprino</option><option>Ave</option></select></div><div><label class="label">Raça</label><input id="a-breed" value="${esc(a.breed||'')}"></div><div><label class="label">Tipo de ração usada *</label><input id="a-feed" value="${esc(a.feed_type||'')}"></div><div><label class="label">Peso antes / inicial (kg)</label><input id="a-wb" type="number" step="0.01" value="${esc(a.weight_before||'')}"></div><div><label class="label">Data peso antes</label><input id="a-wbd" type="date" value="${esc(a.weight_before_date||'')}"></div><div><label class="label">Peso depois / final (kg)</label><input id="a-wa" type="number" step="0.01" value="${esc(a.weight_after||'')}"></div><div><label class="label">Data peso depois</label><input id="a-wad" type="date" value="${esc(a.weight_after_date||'')}"></div></div><div class="photo-grid" style="margin-top:10px"><div>${imageInput('a-photo-before','Foto antes',a.photo_before)}</div><div>${imageInput('a-photo-after','Foto depois',a.photo_after)}</div></div><label class="label">Observações técnicas/comerciais</label><textarea id="a-notes" rows="3">${esc(a.notes||'')}</textarea><div class="row" style="margin-top:14px"><button class="btn btn-primary" onclick="saveAnimal()">Salvar animal</button><button class="btn btn-ghost" onclick="editingAnimalId=null;renderAnimals()">Cancelar</button></div></div>`;
+  if(a.client_id || forceClientId) $('a-client').value = a.client_id || forceClientId;
+  if(a.species) $('a-species').value = a.species;
+}
+async function fileToDataUrl(file){
+  return new Promise((resolve,reject)=>{ const r=new FileReader(); r.onerror=reject; r.onload=()=>resolve(r.result); r.readAsDataURL(file); });
+}
+async function resizeImage(file, max=1200, q=.72){
+  const src = await fileToDataUrl(file);
+  return new Promise((resolve)=>{ const img=new Image(); img.onload=()=>{ let w=img.width,h=img.height; if(Math.max(w,h)>max){ if(w>h){h=Math.round(h*max/w); w=max;} else {w=Math.round(w*max/h); h=max;} } const canvas=document.createElement('canvas'); canvas.width=w; canvas.height=h; canvas.getContext('2d').drawImage(img,0,0,w,h); resolve(canvas.toDataURL('image/jpeg',q)); }; img.src=src; });
+}
+async function previewImage(inputId){
+  const inp=$(inputId); const file=inp.files[0]; if(!file) return;
+  const data=await resizeImage(file);
+  inp.dataset.image=data;
+  $(`${inputId}-preview`).innerHTML=`<img src="${data}">`;
+}
+async function saveAnimal(){
+  if(!clients.length) return toast('Cadastre um cliente primeiro.');
+  const existing = editingAnimalId==='new' ? {} : animals.find(a=>a.id===editingAnimalId) || {};
+  const clientId = $('a-client').value;
+  const c = clientOf(clientId);
+  const before = $('a-photo-before').dataset.image || existing.photo_before || '';
+  const after = $('a-photo-after').dataset.image || existing.photo_after || '';
+  const payload = { owner_id: isAdmin() && existing.owner_id ? existing.owner_id : (c?.owner_id || session.user.id), client_id:clientId, name:$('a-name').value.trim(), tag:$('a-tag').value.trim(), species:$('a-species').value, breed:$('a-breed').value.trim(), feed_type:$('a-feed').value.trim(), weight_before:$('a-wb').value?Number($('a-wb').value):null, weight_before_date:$('a-wbd').value||null, weight_after:$('a-wa').value?Number($('a-wa').value):null, weight_after_date:$('a-wad').value||null, photo_before:before, photo_after:after, notes:$('a-notes').value.trim() };
+  if(!payload.client_id) return toast('Selecione o cliente.');
+  if(!payload.name) return toast('Informe o nome/identificação do animal.');
+  const req = editingAnimalId==='new' ? sb.from('animals').insert(payload) : sb.from('animals').update(payload).eq('id', editingAnimalId);
+  const { error } = await req;
+  if(error) return toast(error.message);
+  editingAnimalId=null; await loadData(); renderAnimals(); toast('Animal salvo.');
+}
+async function deleteAnimal(id){
+  if(!confirm('Excluir este animal?')) return;
+  const { error } = await sb.from('animals').delete().eq('id', id);
+  if(error) return toast(error.message);
+  await loadData(); renderAnimals();
+}
+
+function renderReport(){
+  if(!reportAnimalId && animals.length) reportAnimalId = animals[0].id;
+  const a = animals.find(x=>x.id===reportAnimalId);
+  const select = `<select id="report-select" onchange="reportAnimalId=this.value;renderReport()">${animals.map(x=>`<option value="${x.id}" ${x.id===reportAnimalId?'selected':''}>${esc(x.name)} — ${esc(clientOf(x.client_id)?.name||'')}</option>`).join('')}</select>`;
+  $('root').innerHTML = shell(`<div class="row no-print" style="margin-bottom:14px"><div><h1 style="font-family:var(--font)">Relatório do Animal</h1><p class="muted">Relatório profissional em uma página, com dados do animal, evolução e fotos organizadas.</p></div><div class="row"><button class="btn btn-ghost" onclick="window.print()">Baixar PDF</button><button class="btn btn-primary" onclick="sendWhatsApp()">Enviar WhatsApp</button></div></div><div class="card no-print"><label class="label">Escolha o animal</label>${select}</div>${a?reportHTML(a):empty('Cadastre um animal para gerar relatório.')}`);
+}
+function reportHTML(a){
+  const c = clientOf(a.client_id) || {};
+  const g = gain(a);
+  return `<section class="report print-screen"><div class="report-head"><div><div class="report-title">SX3 Agro CRM</div><div class="report-sub">Relatório profissional de evolução animal</div></div><div class="report-brand"><strong>${esc(c.name||'Cliente')}</strong><span class="muted">Emitido em ${new Date().toLocaleDateString('pt-BR')}</span></div></div><div class="report-grid-2"><div><div class="report-section-title">Dados do cliente</div><div class="report-table"><div class="report-cell"><small>Cliente / Fazenda</small><strong>${esc(c.name||'—')}</strong></div><div class="report-cell"><small>CNPJ / CPF</small><strong>${esc(c.cpf_cnpj||'—')}</strong></div><div class="report-cell"><small>Cidade</small><strong>${esc(c.city||'—')}</strong></div><div class="report-cell"><small>Ração do cliente</small><strong>${esc(c.feed_type||'—')}</strong></div></div></div><div><div class="report-section-title">Dados do animal</div><div class="report-table"><div class="report-cell"><small>Nome / Identificação</small><strong>${esc(a.name||'—')}</strong></div><div class="report-cell"><small>Brinco</small><strong>${esc(a.tag||'—')}</strong></div><div class="report-cell"><small>Espécie</small><strong>${esc(a.species||'—')}</strong></div><div class="report-cell"><small>Raça</small><strong>${esc(a.breed||'—')}</strong></div></div></div></div><div class="report-section-title">Evolução e manejo</div><div class="report-table"><div class="report-cell"><small>Ração usada</small><strong>${esc(a.feed_type||c.feed_type||'—')}</strong></div><div class="report-cell"><small>Peso antes</small><strong>${kg(a.weight_before)} ${a.weight_before_date?`• ${fmt(a.weight_before_date)}`:''}</strong></div><div class="report-cell"><small>Peso depois</small><strong>${kg(a.weight_after)} ${a.weight_after_date?`• ${fmt(a.weight_after_date)}`:''}</strong></div><div class="report-cell"><small>Ganho estimado</small><strong>${g===null?'—':kg(g)}</strong></div></div><div class="visual-page-break"><div class="report-section-title" style="margin-top:12px">Registro visual</div><div class="report-photos"><div class="report-photo-card"><div class="report-photo-head"><span class="pill">ANTES</span><span class="muted">Avaliação inicial</span></div><div class="report-photo-box">${a.photo_before?`<img src="${a.photo_before}" alt="Foto antes">`:'Sem foto antes'}</div></div><div class="report-photo-card report-after-page"><div class="report-photo-head"><span class="pill">DEPOIS</span><span class="muted">Acompanhamento atual</span></div><div class="report-photo-box report-photo-box-after">${a.photo_after?`<img class="report-img-after" src="${a.photo_after}" alt="Foto depois">`:'Sem foto depois'}</div></div></div></div><div class="report-note"><small style="display:block;color:var(--muted);font-weight:800;text-transform:uppercase;font-size:10px;letter-spacing:.2px">Observações técnicas / comerciais</small><strong style="display:block;margin-top:6px;font-size:13px;line-height:1.45;color:var(--text)">${esc(a.notes||'Sem observações registradas até o momento.')}</strong></div><div class="report-footer"><span>Relatório gerado por ${esc(profile.full_name || firstName())}</span><span>SX3 Agro CRM · acompanhamento animal</span></div></section>`;
+}
+function sendWhatsApp(){
+  const a = animals.find(x=>x.id===reportAnimalId); if(!a) return toast('Selecione um animal.');
+  const c = clientOf(a.client_id)||{}; const g=gain(a);
+  const msg = `Olá! Segue o resumo da evolução do animal ${a.name} da ${c.name||'fazenda'}.
+
+Ração usada: ${a.feed_type||c.feed_type||'-'}
+Peso antes: ${kg(a.weight_before)}
+Peso depois: ${kg(a.weight_after)}
+Ganho estimado: ${g===null?'-':kg(g)}
+
+Para enviar o PDF, clique em Baixar PDF no app e anexe aqui no WhatsApp.`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+
+function renderAdmin(){
+  $('root').innerHTML = shell(`<div class="hero"><h1>Admin</h1><p>Visão geral. Representantes devem criar conta no login; o primeiro usuário criado vira administrador.</p></div><div class="grid grid-3"><div class="metric"><strong>${clients.length}</strong><span>Clientes visíveis</span></div><div class="metric"><strong>${animals.length}</strong><span>Animais visíveis</span></div><div class="metric"><strong>${animals.filter(a=>a.photo_before&&a.photo_after).length}</strong><span>Com antes/depois</span></div></div><div class="card"><h3>Observação importante</h3><p class="muted">Com Supabase Auth + RLS, representantes acessam seus próprios dados. Administrador acessa todos os dados.</p></div>`);
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
